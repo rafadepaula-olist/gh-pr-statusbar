@@ -1,0 +1,99 @@
+{
+  "name": "gh-pr-statusbar",
+  "displayName": "GitHub PR StatusBar",
+  "description": "One-click para abrir página de criação de PR e PR atual da branch via gh CLI na barra de status do VSCode e Antigravity IDE",
+  "version": "1.0.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rafadepaula-olist/gh-pr-statusbar"
+  },
+  "publisher": "rafadepaula",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other",
+    "SCM Providers"
+  ],
+  "keywords": [
+    "git",
+    "github",
+    "pull request",
+    "pr",
+    "status bar",
+    "gh",
+    "antigravity"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "workspaceContains:.git"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "gh-pr-statusbar.openCreatePr",
+        "title": "GitHub PR StatusBar: Abrir Página de Criação de PR",
+        "icon": "$(git-pull-request-create)"
+      },
+      {
+        "command": "gh-pr-statusbar.openCurrentPr",
+        "title": "GitHub PR StatusBar: Abrir PR Atual da Branch",
+        "icon": "$(git-pull-request)"
+      },
+      {
+        "command": "gh-pr-statusbar.refresh",
+        "title": "GitHub PR StatusBar: Atualizar Status do PR",
+        "icon": "$(refresh)"
+      }
+    ],
+    "configuration": {
+      "title": "GitHub PR StatusBar",
+      "properties": {
+        "ghPrStatusBar.alignment": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ],
+          "default": "left",
+          "description": "Posição dos itens na barra de status inferior (left ou right)."
+        },
+        "ghPrStatusBar.priority": {
+          "type": "number",
+          "default": 99,
+          "description": "Prioridade na barra de status (valores maiores ficam mais à esquerda quando o alinhamento é left)."
+        },
+        "ghPrStatusBar.showCreatePr": {
+          "type": "boolean",
+          "default": true,
+          "description": "Exibir o botão 'Criar PR' na barra de status."
+        },
+        "ghPrStatusBar.showCurrentPr": {
+          "type": "boolean",
+          "default": true,
+          "description": "Exibir o botão com o PR atual na barra de status."
+        },
+        "ghPrStatusBar.autoRefreshInterval": {
+          "type": "number",
+          "default": 60,
+          "description": "Intervalo em segundos para atualizar o status do PR em segundo plano (0 para desativar)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "build": "esbuild ./src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --minify",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.80.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.3.3"
+  }
+}
